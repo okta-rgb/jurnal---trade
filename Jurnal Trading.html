@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jurnal Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF0F3;--panel:#FFFFFF;--ink:#1A2230;--mute:#667385;--line:#D8DEE5;--gain:#0C8A68;--gain-bg:#DDF1E9;--loss:#C23B3B;--loss-bg:#F8E1E1;--accent:#27567F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A22;--panel:#1D2530;--ink:#E6EBF1;--mute:#93A0B1;--line:#303B4A;--gain:#3CC49C;--gain-bg:#173A31;--loss:#F07272;--loss-bg:#432125;--accent:#7FB0DE;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141A22;--panel:#1D2530;--ink:#E6EBF1;--mute:#93A0B1;--line:#303B4A;--gain:#3CC49C;--gain-bg:#173A31;--loss:#F07272;--loss-bg:#432125;--accent:#7FB0DE;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:15px;margin:0 0 10px;font-weight:700}
+.sub,.hint,.muted{color:var(--mute)}.sub{margin:4px 0 0}.hint{font-size:13px;margin:8px 0 0}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.cols>.card{margin:0}
+.tot{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tot span{display:block;color:var(--mute);font-size:13px}.tot b{display:block;font-size:23px;font-weight:700}.tot small{color:var(--mute);font-size:12px}
+.tot.hero{border-left:5px solid var(--accent)}
+.pos{color:var(--gain)}.neg{color:var(--loss)}
+.sec{margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--accent);color:#fff}
+button.g{background:transparent;color:var(--accent);border:1px solid var(--line);padding:6px 10px;font-weight:500;font-size:14px}
+button.g.on{background:var(--accent);color:#fff}
+button.del{color:var(--loss)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1 1 130px}
+.err{color:var(--loss);font-size:14px;margin:8px 0 0;min-height:1.2em}
+.alert{border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px}
+.alert.w{background:var(--loss-bg);color:var(--loss)}.alert.o{background:var(--gain-bg);color:var(--gain)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--gain)}
+svg{width:100%;height:120px;display:block}
+.wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+.big{min-width:900px}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.t{text-align:left;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:24px 16px;text-align:center;color:var(--mute)}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
+.cal .d{min-height:46px;border-radius:6px;padding:3px 2px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between}
+.cal .d b{font-weight:500;color:var(--mute);font-size:11px}
+.cal .d.p{background:var(--gain-bg);color:var(--gain)}.cal .d.l{background:var(--loss-bg);color:var(--loss)}
+.cal .h{color:var(--mute)}
+textarea{min-height:90px;font-size:13px}
+
+#rep{display:none}body.rep #rep{display:block}body.rep main>:not(#rep){display:none}
+@media print{:root:root:root{--bg:#fff;--panel:#fff;--ink:#000;--mute:#555;--line:#ccc;--gain:#0A7558;--loss:#B33232;--gain-bg:#fff;--loss-bg:#fff;color-scheme:light}.noprint{display:none!important}tr{break-inside:avoid}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Jurnal Trading</h1><p class="sub">Isi catatan harian. Statistik, kalender, dan rekap dihitung otomatis.</p></div>
+  <div class="muted" id="store" style="font-size:14px"></div>
+</header>
+
+<section class="card">
+  <h2>Pengaturan</h2>
+  <div class="row">
+    <div><label for="sCur">Mata uang</label><input id="sCur" value="Dolar cent (¢)" disabled></div>
+    <div><label for="sBal">Saldo awal</label><input id="sBal" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+    <div><label for="sTgt">Target profit harian</label><input id="sTgt" type="number" min="0" step="any" inputmode="decimal" placeholder="0 = nonaktif"></div>
+    <div><label for="sMt">Target profit bulanan</label><input id="sMt" type="number" min="0" step="any" inputmode="decimal" placeholder="0 = nonaktif"></div>
+    <div><label for="sLim">Batas loss harian</label><input id="sLim" type="number" min="0" step="any" inputmode="decimal" placeholder="0 = nonaktif"></div>
+  </div>
+  <div id="today"></div>
+</section>
+
+<section class="card">
+  <h2 id="fTitle">Catat trading</h2>
+  <div class="row">
+    <div><label for="fDate">Tanggal</label><input id="fDate" type="date"></div>
+    <div><label for="fPair">Pair</label><input id="fPair" maxlength="16" placeholder="mis. XAUUSD"></div>
+    <div><label for="fPl">Profit / loss</label><input id="fPl" type="number" step="any" inputmode="decimal" placeholder="45 atau -20"></div>
+    <div><label for="fTr">Jumlah trade</label><input id="fTr" type="number" min="0" step="1" inputmode="numeric" placeholder="3"></div>
+    <div><label for="fPips">Pips</label><input id="fPips" type="number" step="any" inputmode="decimal" placeholder="32 atau -15"></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div style="flex:3 1 260px"><label for="fNote">Catatan</label><input id="fNote" maxlength="200" placeholder="mis. masuk sebelum news"></div>
+    <div style="flex:0 0 auto"><button id="save" type="button">Simpan</button></div>
+  </div>
+  <p class="hint">Loss dan pips minus ditulis negatif. Satu hari boleh punya beberapa baris, misalnya beda pair.</p>
+  <p class="err" id="err" role="alert"></p>
+</section>
+
+<section class="card">
+  <h2>Periode</h2>
+  <div class="row">
+    <div style="flex:0 0 auto" class="row"><button class="g" data-r="all">Semua</button><button class="g" data-r="7">7 hari</button><button class="g" data-r="m">Bulan ini</button></div>
+    <div><label for="pFrom">Dari</label><input id="pFrom" type="date"></div>
+    <div><label for="pTo">Sampai</label><input id="pTo" type="date"></div>
+  </div>
+</section>
+
+<section class="sec grid" id="stats" aria-label="Statistik"></section>
+
+<section class="card"><h2>Total profit dari hari ke hari</h2><svg id="spark" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Grafik total profit"></svg></section>
+
+<div class="wrap sec">
+  <table class="big"><thead><tr><th>Tanggal</th><th>Pair</th><th>Trade</th><th>Profit / loss</th><th>Pips</th><th>Total profit</th><th>Total pips</th><th style="text-align:left">Catatan</th><th></th></tr></thead><tbody id="body"></tbody></table>
+  <div class="empty" id="empty">Belum ada catatan di periode ini.</div>
+</div>
+
+<div class="cols">
+  <section class="card"><div class="calh"><button class="g" id="cPrev" aria-label="Bulan sebelumnya">&lt;</button><h2 id="cTitle" style="margin:0"></h2><button class="g" id="cNext" aria-label="Bulan berikutnya">&gt;</button></div><div class="cal" id="cal"></div></section>
+  <section class="card"><h2>Rekap bulanan</h2><div style="overflow-x:auto"><table id="monthly"></table></div><div class="row" style="margin-top:12px"><div><label for="rMonth">Laporan bulan</label><select id="rMonth"></select></div><div style="flex:0 0 auto"><button id="rBtn" type="button">Buka laporan</button></div></div></section>
+  <section class="card"><h2>Per pair (periode terpilih)</h2><div style="overflow-x:auto"><table id="pairs"></table></div></section>
+</div>
+<section id="rep"></section>
+</main>
+
+<script>
+(function(){
+var KEY="jt:v2",$=function(i){return document.getElementById(i)};
+var S={rows:[],cur:"¢",bal:0,tgt:0,mtgt:0,lim:0},editId=null,from="",to="",cal=new Date(),cloud=null,uid=null,saveT=null;
+var nf=new Intl.NumberFormat("id-ID",{maximumFractionDigits:2});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function sg(n){return n<0?"-":n>0?"+":""}
+function money(n){return sg(n)+S.cur+nf.format(Math.abs(n))}
+function num(n){return sg(n)+nf.format(Math.abs(n))}
+function cls(n){return n>0?"pos":n<0?"neg":""}
+function fd(d){var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function pad(n){return String(n).padStart(2,"0")}
+function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function short(n){var a=Math.abs(n);return sg(n)+(a>=1000?nf.format(Math.round(a/100)/10)+"k":nf.format(a))}
+
+/* penyimpanan */
+function adopt(j){S=Object.assign({rows:[],cur:"¢",bal:0,tgt:0,mtgt:0,lim:0},j);S.cur="¢";if(!Array.isArray(S.rows))S.rows=[]}
+function loadLocal(){try{var r=localStorage.getItem(KEY);if(r)adopt(JSON.parse(r))}catch(e){}}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(cloud&&uid){clearTimeout(saveT);saveT=setTimeout(function(){
+    cloud.doc("data/users/"+uid+"/journal").set({json:JSON.stringify(S)}).then(function(){store(true)},function(){store(false)})},400)}
+}
+function store(ok){$("store").textContent=ok?"Tersimpan di akun Claude Anda":"Tersimpan di browser ini saja"}
+function initCloud(){
+  if(!window.claude||!claude.use)return;
+  Promise.all([claude.use("user"),claude.use("db")]).then(function(a){
+    if(!a[0]||!a[1])return;return a[0].id().then(function(id){
+      if(!id)return;uid=id;cloud=a[1];
+      return cloud.doc("data/users/"+uid+"/journal").get().then(function(s){
+        if(s.exists&&s.data()&&s.data().json){adopt(JSON.parse(s.data().json));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fill();render()}
+        else if(S.rows.length)persist();
+        store(true)})})}).catch(function(){});
+}
+
+/* hitung */
+function sorted(){return S.rows.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id})}
+function byDay(rows){var m={};rows.forEach(function(r){var d=m[r.date]||(m[r.date]={date:r.date,pl:0,pips:0,tr:0});d.pl+=r.pl;d.pips+=r.pips;d.tr+=r.trades});return Object.keys(m).sort().map(function(k){return m[k]})}
+function stats(days){
+  var t={pl:0,pips:0,tr:0,w:0,l:0,gw:0,gl:0,dd:0,pk:0,bw:0,bl:0},eq=0,pk=0,cw=0,cl=0;
+  days.forEach(function(d){t.pl+=d.pl;t.pips+=d.pips;t.tr+=d.tr;eq+=d.pl;if(eq>pk)pk=eq;if(pk-eq>t.dd){t.dd=pk-eq;t.pk=pk}
+    if(d.pl>0){t.w++;t.gw+=d.pl;cw++;cl=0}else if(d.pl<0){t.l++;t.gl-=d.pl;cl++;cw=0}else{cw=0;cl=0}
+    if(cw>t.bw)t.bw=cw;if(cl>t.bl)t.bl=cl});
+  t.cw=cw;t.cl=cl;t.n=days.length;return t}
+function inRange(r){return(!from||r.date>=from)&&(!to||r.date<=to)}
+
+/* tampilan */
+function card(l,v,c,sub,hero){return'<div class="tot'+(hero?" hero":"")+'"><span>'+l+'</span><b class="'+(c||"")+'">'+v+'</b>'+(sub?"<small>"+sub+"</small>":"")+'</div>'}
+function render(){
+  var all=sorted(),cp=0,cx=0;
+  all.forEach(function(r){cp+=r.pl;cx+=r.pips;r._cp=cp;r._cx=cx});
+  var vis=all.filter(inRange),days=byDay(vis),t=stats(days),h="";
+  var pct=S.bal>0?" ("+sg(t.pl)+nf.format(Math.abs(t.pl)/S.bal*100)+"%)":"";
+  var pf=t.gl>0?nf.format(t.gw/t.gl):(t.gw>0?"tanpa loss":"-");
+  var wr=t.n?nf.format(t.w/t.n*100)+"%":"-";
+  var ddp=S.bal>0&&t.dd>0?" ("+nf.format(t.dd/(S.bal+t.pk)*100)+"% dari puncak)":"";
+  var cur=t.cw?"Menang "+t.cw+" hari":t.cl?"Kalah "+t.cl+" hari":"-";
+  h+=card("Total profit",money(t.pl),cls(t.pl),pct.replace(/[()]/g,"")||"",1);
+  h+=card("Total pips",num(t.pips),cls(t.pips));
+  h+=card("Total trade",nf.format(t.tr),"",t.n+" hari trading");
+  h+=card("Win rate harian",wr,"",t.w+" menang, "+t.l+" kalah");
+  h+=card("Profit factor",pf,"","total menang / total kalah");
+  h+=card("Rata-rata hari menang",t.w?money(t.gw/t.w):"-","pos");
+  h+=card("Rata-rata hari kalah",t.l?money(-t.gl/t.l):"-","neg");
+  h+=card("Max drawdown",t.dd?"-"+S.cur+nf.format(t.dd):"-",t.dd?"neg":"",ddp.replace(/[()]/g,""));
+  h+=card("Streak saat ini",cur,t.cw?"pos":t.cl?"neg":"","terbaik: "+t.bw+" menang, "+t.bl+" kalah");
+  $("stats").innerHTML=h;
+
+  var b="";
+  vis.slice().reverse().forEach(function(r){
+    b+='<tr><td>'+fd(r.date)+'</td><td>'+esc(r.pair||"-")+'</td><td>'+r.trades+'</td><td class="'+cls(r.pl)+'"><b>'+money(r.pl)+'</b></td><td class="'+cls(r.pips)+'">'+num(r.pips)+'</td><td class="'+cls(r._cp)+'">'+money(r._cp)+'</td><td class="'+cls(r._cx)+'">'+num(r._cx)+'</td><td class="t" style="text-align:left" title="'+esc(r.note||"")+'">'+esc(r.note||"")+'</td><td><button class="g" data-e="'+r.id+'">Ubah</button> <button class="g del" data-d="'+r.id+'">Hapus</button></td></tr>'});
+  $("body").innerHTML=b;$("empty").style.display=vis.length?"none":"block";
+  spark(days);today();calendar();monthly();pairs(vis);
+}
+function spark(days){
+  var s=$("spark"),p=[],c=0;days.forEach(function(d){c+=d.pl;p.push(c)});
+  if(p.length<2){s.innerHTML='<text x="300" y="64" text-anchor="middle" fill="currentColor" opacity=".5" font-size="14">Grafik muncul setelah ada 2 hari tercatat</text>';return}
+  var w=600,h=120,pd=10,mn=Math.min.apply(null,p.concat(0)),mx=Math.max.apply(null,p.concat(0));if(mx===mn){mx++;mn--}
+  var X=function(i){return pd+i*(w-2*pd)/(p.length-1)},Y=function(v){return h-pd-(v-mn)*(h-2*pd)/(mx-mn)};
+  var d=p.map(function(v,i){return(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)}).join(" ");
+  s.innerHTML='<line x1="0" x2="'+w+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)" stroke-dasharray="4 4"/><path d="'+d+'" fill="none" stroke="'+(c>=0?"var(--gain)":"var(--loss)")+'" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+}
+function today(){
+  var td=ymd(new Date()),all=byDay(S.rows),d=all.filter(function(x){return x.date===td})[0],pl=d?d.pl:0,st=stats(all),h="";
+  if(S.tgt>0){var pc=Math.max(0,Math.min(100,pl/S.tgt*100));h+='<p style="margin:12px 0 0">Hari ini: <b class="'+cls(pl)+'">'+money(pl)+'</b> dari target '+S.cur+nf.format(S.tgt)+'</p><div class="bar"><i style="width:'+pc+'%"></i></div>'}
+  else if(d)h+='<p style="margin:12px 0 0">Hari ini: <b class="'+cls(pl)+'">'+money(pl)+'</b></p>';
+  if(S.tgt>0&&pl>=S.tgt)h+='<div class="alert o">Target harian tercapai.</div>';
+  if(S.lim>0&&pl<=-S.lim)h+='<div class="alert w">Batas loss harian tercapai. Berhenti trading hari ini.</div>';
+  if(st.cl>=3)h+='<div class="alert w">Kalah '+st.cl+' hari beruntun. Istirahat dulu dan cek ulang rencana trading.</div>';
+  if(S.mtgt>0){var mk=td.slice(0,7),mp=0;all.forEach(function(x){if(x.date.slice(0,7)===mk)mp+=x.pl});h+='<p style="margin:12px 0 0">Bulan ini: <b class="'+cls(mp)+'">'+money(mp)+'</b> dari target '+S.cur+nf.format(S.mtgt)+'</p><div class="bar"><i style="width:'+Math.max(0,Math.min(100,mp/S.mtgt*100))+'%"></i></div>';if(mp>=S.mtgt)h+='<div class="alert o">Target bulanan tercapai.</div>'}
+  $("today").innerHTML=h;
+}
+function calendar(){
+  var y=cal.getFullYear(),m=cal.getMonth(),first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7,map={};
+  byDay(S.rows).forEach(function(d){map[d.date]=d.pl});
+  $("cTitle").textContent=new Intl.DateTimeFormat("id-ID",{month:"long",year:"numeric"}).format(first);
+  var h=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(function(x){return'<div class="h">'+x+'</div>'}).join("");
+  for(var i=0;i<off;i++)h+="<div></div>";
+  for(var d=1;d<=n;d++){var k=y+"-"+pad(m+1)+"-"+pad(d),v=map[k];
+    h+='<div class="d '+(v>0?"p":v<0?"l":"")+'"><b>'+d+'</b><span>'+(v===undefined?"":short(v))+'</span></div>'}
+  $("cal").innerHTML=h;
+}
+function monthly(){
+  var g={};byDay(S.rows).forEach(function(d){var k=d.date.slice(0,7),o=g[k]||(g[k]={pl:0,pips:0,tr:0,n:0,w:0});o.pl+=d.pl;o.pips+=d.pips;o.tr+=d.tr;o.n++;if(d.pl>0)o.w++});
+  var ks=Object.keys(g).sort().reverse(),h='<tr><th>Bulan</th><th>Hari</th><th>Trade</th><th>Profit</th><th>Pips</th><th>Win rate</th></tr>';
+  var sel=$("rMonth"),cv=sel.value;sel.innerHTML=ks.map(function(k){var p=k.split("-");return'<option value="'+k+'">'+new Intl.DateTimeFormat("id-ID",{month:"long",year:"numeric"}).format(new Date(+p[0],+p[1]-1,1))+'</option>'}).join("");if(cv&&ks.indexOf(cv)>-1)sel.value=cv;$("rBtn").disabled=!ks.length;
+  if(!ks.length){$("monthly").innerHTML='<tr><td class="muted" style="border:0">Belum ada data.</td></tr>';return}
+  ks.forEach(function(k){var o=g[k],p=k.split("-"),nm=new Intl.DateTimeFormat("id-ID",{month:"short",year:"numeric"}).format(new Date(+p[0],+p[1]-1,1));
+    h+='<tr><td>'+nm+'</td><td>'+o.n+'</td><td>'+o.tr+'</td><td class="'+cls(o.pl)+'">'+money(o.pl)+'</td><td class="'+cls(o.pips)+'">'+num(o.pips)+'</td><td>'+nf.format(o.w/o.n*100)+'%</td></tr>'});
+  $("monthly").innerHTML=h;
+}
+function pairs(rows){
+  var g={};rows.forEach(function(r){var k=r.pair||"Tanpa pair",o=g[k]||(g[k]={pl:0,pips:0,n:0});o.pl+=r.pl;o.pips+=r.pips;o.n++});
+  var ks=Object.keys(g).sort(function(a,b){return g[b].pl-g[a].pl});
+  if(!ks.length){$("pairs").innerHTML='<tr><td class="muted" style="border:0">Belum ada data.</td></tr>';return}
+  var h='<tr><th>Pair</th><th>Baris</th><th>Profit</th><th>Pips</th></tr>';
+  ks.forEach(function(k){var o=g[k];h+='<tr><td>'+esc(k)+'</td><td>'+o.n+'</td><td class="'+cls(o.pl)+'">'+money(o.pl)+'</td><td class="'+cls(o.pips)+'">'+num(o.pips)+'</td></tr>'});
+  $("pairs").innerHTML=h;
+}
+
+/* form */
+function clearForm(){editId=null;["fPl","fTr","fPips","fNote"].forEach(function(i){$(i).value=""});$("save").textContent="Simpan";$("fTitle").textContent="Catat trading";$("err").textContent=""}
+$("save").addEventListener("click",function(){
+  var date=$("fDate").value,pl=parseFloat($("fPl").value),tr=parseInt($("fTr").value,10),pips=parseFloat($("fPips").value);
+  if(!date){$("err").textContent="Isi tanggal dulu.";return}
+  if(isNaN(pl)){$("err").textContent="Isi profit atau loss. Loss ditulis negatif, contoh -20.";return}
+  if(isNaN(tr)||tr<0){$("err").textContent="Isi jumlah trade (0 atau lebih).";return}
+  if(isNaN(pips)){$("err").textContent="Isi pips. Pips minus ditulis negatif.";return}
+  var o={id:editId!==null?editId:Date.now(),date:date,pair:$("fPair").value.trim().toUpperCase(),pl:pl,trades:tr,pips:pips,note:$("fNote").value.trim()};
+  if(editId!==null)S.rows=S.rows.map(function(r){return r.id===editId?o:r});else S.rows.push(o);
+  persist();clearForm();render();
+});
+$("body").addEventListener("click",function(e){
+  var t=e.target,r;
+  if(t.dataset.e){r=S.rows.filter(function(x){return x.id==t.dataset.e})[0];if(!r)return;editId=r.id;
+    $("fDate").value=r.date;$("fPair").value=r.pair||"";$("fPl").value=r.pl;$("fTr").value=r.trades;$("fPips").value=r.pips;$("fNote").value=r.note||"";
+    $("save").textContent="Simpan perubahan";$("fTitle").textContent="Ubah catatan";$("fPl").focus()}
+  if(t.dataset.d){if(t.dataset.sure){S.rows=S.rows.filter(function(x){return x.id!=t.dataset.d});persist();render()}
+    else{t.textContent="Yakin hapus?";t.dataset.sure="1";setTimeout(function(){if(t.isConnected){t.textContent="Hapus";delete t.dataset.sure}},3000)}}
+});
+
+/* pengaturan dan periode */
+function fill(){$("sMt").value=S.mtgt||"";S.cur="¢";$("sBal").value=S.bal||"";$("sTgt").value=S.tgt||"";$("sLim").value=S.lim||""}
+
+[["sBal","bal"],["sTgt","tgt"],["sMt","mtgt"],["sLim","lim"]].forEach(function(p){$(p[0]).addEventListener("input",function(){var v=parseFloat(this.value);S[p[1]]=isNaN(v)||v<0?0:v;persist();render()})});
+function setRange(f,t){from=f;to=t;$("pFrom").value=f;$("pTo").value=t;render()}
+document.querySelector("[data-r=all]").parentNode.addEventListener("click",function(e){
+  var r=e.target.dataset.r,n=new Date();if(!r)return;
+  if(r==="all")setRange("","");
+  if(r==="7"){var s=new Date();s.setDate(n.getDate()-6);setRange(ymd(s),ymd(n))}
+  if(r==="m")setRange(n.getFullYear()+"-"+pad(n.getMonth()+1)+"-01",ymd(n));
+});
+$("pFrom").addEventListener("change",function(){from=this.value;render()});
+$("pTo").addEventListener("change",function(){to=this.value;render()});
+$("cPrev").addEventListener("click",function(){cal=new Date(cal.getFullYear(),cal.getMonth()-1,1);calendar()});
+$("cNext").addEventListener("click",function(){cal=new Date(cal.getFullYear(),cal.getMonth()+1,1);calendar()});
+
+/* laporan bulanan */
+function showReport(){
+  var ym=$("rMonth").value;if(!ym)return;
+  var rows=sorted().filter(function(r){return r.date.slice(0,7)===ym}),days=byDay(rows),t=stats(days),p=ym.split("-");
+  var nm=new Intl.DateTimeFormat("id-ID",{month:"long",year:"numeric"}).format(new Date(+p[0],+p[1]-1,1));
+  var pf=t.gl>0?nf.format(t.gw/t.gl):(t.gw>0?"tanpa loss":"-"),tp="";
+  if(S.mtgt>0)tp=nf.format(t.pl/S.mtgt*100)+"% dari target "+S.cur+nf.format(S.mtgt);
+  else if(S.bal>0)tp=sg(t.pl)+nf.format(Math.abs(t.pl)/S.bal*100)+"% dari saldo awal";
+  var h='<div class="noprint" style="margin-bottom:12px"><button class="g" id="rBack" type="button">Kembali</button></div><h1 style="font-size:28px">Laporan Trading '+nm+'</h1><p class="sub">Dibuat '+fd(ymd(new Date()))+'</p>';
+  h+='<div class="grid sec" style="margin-top:12px">'+card("Total profit",money(t.pl),cls(t.pl),tp,1)+card("Total pips",num(t.pips),cls(t.pips))+card("Total trade",nf.format(t.tr),"",t.n+" hari trading")+card("Win rate harian",t.n?nf.format(t.w/t.n*100)+"%":"-","",t.w+" menang, "+t.l+" kalah")+card("Profit factor",pf)+card("Max drawdown",t.dd?"-"+S.cur+nf.format(t.dd):"-",t.dd?"neg":"")+'</div>';
+  if(!rows.length)h+='<p class="empty">Tidak ada catatan di bulan ini.</p>';
+  else{
+    var c=0,cx=0,dt='<h2>Rincian harian</h2><div class="wrap sec"><table><tr><th>Tanggal</th><th>Trade</th><th>Profit / loss</th><th>Pips</th><th>Total profit</th><th>Total pips</th></tr>';
+    days.forEach(function(d){c+=d.pl;cx+=d.pips;dt+='<tr><td>'+fd(d.date)+'</td><td>'+d.tr+'</td><td class="'+cls(d.pl)+'">'+money(d.pl)+'</td><td class="'+cls(d.pips)+'">'+num(d.pips)+'</td><td class="'+cls(c)+'">'+money(c)+'</td><td class="'+cls(cx)+'">'+num(cx)+'</td></tr>'});
+    var g={};rows.forEach(function(r){var k=r.pair||"Tanpa pair",o=g[k]||(g[k]={pl:0,pips:0,n:0});o.pl+=r.pl;o.pips+=r.pips;o.n++});
+    var pt='<h2>Per pair</h2><div class="wrap"><table><tr><th>Pair</th><th>Baris</th><th>Profit</th><th>Pips</th></tr>';
+    Object.keys(g).sort(function(a,b){return g[b].pl-g[a].pl}).forEach(function(k){var o=g[k];pt+='<tr><td>'+esc(k)+'</td><td>'+o.n+'</td><td class="'+cls(o.pl)+'">'+money(o.pl)+'</td><td class="'+cls(o.pips)+'">'+num(o.pips)+'</td></tr>'});
+    h+=dt+'</table></div>'+pt+'</table></div>';
+  }
+  h+='<p class="hint noprint">Untuk menyimpan sebagai PDF, buka menu Export di halaman artifact ini lalu pilih PDF.</p>';
+  $("rep").innerHTML=h;document.body.classList.add("rep");window.scrollTo(0,0);
+  $("rBack").addEventListener("click",function(){document.body.classList.remove("rep")});
+}
+$("rBtn").addEventListener("click",showReport);
+
+loadLocal();fill();$("fDate").value=ymd(new Date());store(false);render();initCloud();
+})();
+</script>
+</body>
+</html>
