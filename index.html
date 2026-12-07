@@ -300,7 +300,7 @@ function showReport(){
     Object.keys(g).sort(function(a,b){return g[b].pl-g[a].pl}).forEach(function(k){var o=g[k];pt+='<tr><td>'+esc(k)+'</td><td>'+o.n+'</td><td class="'+cls(o.pl)+'">'+money(o.pl)+'</td><td class="'+cls(o.pips)+'">'+num(o.pips)+'</td></tr>'});
     h+=dt+'</table></div>'+pt+'</table></div>';
   }
-  h+='<p class="hint noprint">Untuk menyimpan sebagai PDF, buka menu Export di halaman artifact ini lalu pilih PDF.</p>';
+  h+='<p class="hint noprint">apa anying jangan liat bawah.</p>';
   $("rep").innerHTML=h;document.body.classList.add("rep");window.scrollTo(0,0);
   $("rBack").addEventListener("click",function(){document.body.classList.remove("rep")});
 }
